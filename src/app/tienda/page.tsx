@@ -1,0 +1,77 @@
+export const dynamic = 'force-dynamic';
+
+import { supabase } from '@/lib/supabase/client';
+import ProductCard from '@/components/ui/ProductCard';
+import { Product } from '@/types';
+
+async function getProducts(category?: string): Promise<Product[]> {
+  let query = supabase.from('products').select('*').eq('active', true).order('created_at', { ascending: false });
+  if (category) query = query.eq('category', category);
+  const { data } = await query;
+  return data ?? [];
+}
+
+async function getCategories(): Promise<string[]> {
+  const { data } = await supabase.from('products').select('category').eq('active', true);
+  const cats = [...new Set((data ?? []).map((r) => r.category).filter(Boolean))];
+  return cats as string[];
+}
+
+interface Props {
+  searchParams: Promise<{ categoria?: string }>;
+}
+
+export default async function TiendaPage({ searchParams }: Props) {
+  const { categoria } = await searchParams;
+  const [products, categories] = await Promise.all([
+    getProducts(categoria),
+    getCategories(),
+  ]);
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div className="mb-10">
+        <h1 className="font-serif text-4xl text-tierra-700 mb-2">Colección</h1>
+        <p className="text-tierra-500">Piezas únicas hechas a mano en nuestro taller.</p>
+      </div>
+
+      {categories.length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-8">
+          <a
+            href="/tienda"
+            className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-colors ${
+              !categoria
+                ? 'bg-tierra-600 text-white border-tierra-600'
+                : 'border-tierra-300 text-tierra-600 hover:bg-tierra-50'
+            }`}
+          >
+            Todas
+          </a>
+          {categories.map((cat) => (
+            <a
+              key={cat}
+              href={`/tienda?categoria=${encodeURIComponent(cat)}`}
+              className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-colors ${
+                categoria === cat
+                  ? 'bg-tierra-600 text-white border-tierra-600'
+                  : 'border-tierra-300 text-tierra-600 hover:bg-tierra-50'
+              }`}
+            >
+              {cat}
+            </a>
+          ))}
+        </div>
+      )}
+
+      {products.length === 0 ? (
+        <p className="text-tierra-400 text-center py-20">No hay productos disponibles en esta categoría.</p>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
