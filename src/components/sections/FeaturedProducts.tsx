@@ -2,15 +2,20 @@ import { supabase } from '@/lib/supabase/client';
 import ProductCard from '@/components/ui/ProductCard';
 import Link from 'next/link';
 import { Product } from '@/types';
+import { MOCK_PRODUCTS } from '@/lib/mock-products';
 
 async function getFeaturedProducts(): Promise<Product[]> {
-  const { data } = await supabase
-    .from('products')
-    .select('*')
-    .eq('active', true)
-    .order('created_at', { ascending: false })
-    .limit(6);
-  return data ?? [];
+  try {
+    const { data } = await supabase
+      .from('products')
+      .select('*')
+      .eq('active', true)
+      .order('created_at', { ascending: false })
+      .limit(6);
+    return data?.length ? data : MOCK_PRODUCTS;
+  } catch {
+    return MOCK_PRODUCTS;
+  }
 }
 
 export default async function FeaturedProducts() {

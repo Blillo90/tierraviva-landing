@@ -3,18 +3,37 @@ export const dynamic = 'force-dynamic';
 import { supabase } from '@/lib/supabase/client';
 import ProductCard from '@/components/ui/ProductCard';
 import { Product } from '@/types';
+import { MOCK_PRODUCTS } from '@/lib/mock-products';
 
 async function getProducts(category?: string): Promise<Product[]> {
-  let query = supabase.from('products').select('*').eq('active', true).order('created_at', { ascending: false });
-  if (category) query = query.eq('category', category);
-  const { data } = await query;
-  return data ?? [];
+  try {
+    let query = supabase.from('products').select('*').eq('active', true).order('created_at', { ascending: false });
+    if (category) query = query.eq('category', category);
+    const { data } = await query;
+    if (!data?.length) {
+      return category
+        ? MOCK_PRODUCTS.filter((p) => p.category === category)
+        : MOCK_PRODUCTS;
+    }
+    return data;
+  } catch {
+    return category
+      ? MOCK_PRODUCTS.filter((p) => p.category === category)
+      : MOCK_PRODUCTS;
+  }
 }
 
 async function getCategories(): Promise<string[]> {
-  const { data } = await supabase.from('products').select('category').eq('active', true);
-  const cats = [...new Set((data ?? []).map((r) => r.category).filter(Boolean))];
-  return cats as string[];
+  try {
+    const { data } = await supabase.from('products').select('category').eq('active', true);
+    if (!data?.length) {
+      return [...new Set(MOCK_PRODUCTS.map((p) => p.category).filter(Boolean))] as string[];
+    }
+    const cats = [...new Set(data.map((r) => r.category).filter(Boolean))];
+    return cats as string[];
+  } catch {
+    return [...new Set(MOCK_PRODUCTS.map((p) => p.category).filter(Boolean))] as string[];
+  }
 }
 
 interface Props {
