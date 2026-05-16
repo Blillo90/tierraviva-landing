@@ -1,24 +1,30 @@
+import Image from 'next/image';
+
 export default function BrandStory() {
   return (
     <section className="py-20 bg-tierra-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="relative">
-            <div
-              className="rounded-2xl overflow-hidden aspect-[4/5] bg-cover bg-center shadow-lg"
-              style={{
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1604147706283-d7119b5b822c?w=800&q=80')",
-              }}
-            />
-            <div className="absolute -bottom-4 -right-4 w-32 h-32 rounded-2xl overflow-hidden shadow-md border-4 border-crema hidden lg:block">
-              <div
-                className="w-full h-full bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url('https://images.unsplash.com/photo-1493655430321-7d8b35f9b7f5?w=300&q=80')",
-                }}
+            <div className="rounded-2xl overflow-hidden aspect-[4/5] shadow-lg relative">
+              <Image
+                src="/images/499886546_18047853032389069_5588054085448266523_n.jpeg"
+                alt="Figura Diosa Joel — Tierra Viva Cerámica"
+                fill
+                className="object-cover object-top"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
+            </div>
+            <div className="absolute -bottom-4 -right-4 w-32 h-32 rounded-2xl overflow-hidden shadow-md border-4 border-crema hidden lg:block">
+              <div className="relative w-full h-full">
+                <Image
+                  src="/images/500251151_18047853023389069_3802307520166181032_n.jpeg"
+                  alt="Guerreras del Barro — Tierra Viva Cerámica"
+                  fill
+                  className="object-cover"
+                  sizes="128px"
+                />
+              </div>
             </div>
           </div>
 
