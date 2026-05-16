@@ -15,8 +15,8 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40 bg-crema/95 backdrop-blur border-b border-tierra-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <Link href="/" className="flex items-center gap-3 group">
+            <svg width="42" height="42" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="17" cy="17" r="17" fill="#7d4e20" className="group-hover:fill-tierra-600 transition-colors duration-200" />
               <circle cx="17" cy="10" r="4.5" fill="#f5e6d3" />
               <circle cx="13.5" cy="7" r="1.3" fill="#6b7c5c" />
@@ -28,8 +28,8 @@ export default function Navbar() {
               <line x1="17" y1="22" x2="19.5" y2="20" stroke="#c4856a" strokeWidth="1" strokeLinecap="round" />
             </svg>
             <div className="flex flex-col leading-none">
-              <span className="text-[9px] font-semibold tracking-[0.28em] text-tierra-400 uppercase">Tierra</span>
-              <span className="font-serif text-lg font-bold text-tierra-700 leading-none -mt-px">Viva</span>
+              <span className="text-[10px] font-semibold tracking-[0.25em] text-tierra-400 uppercase">Tierra</span>
+              <span className="font-serif text-xl font-bold text-tierra-700 leading-none -mt-px">Viva</span>
             </div>
           </Link>
 
