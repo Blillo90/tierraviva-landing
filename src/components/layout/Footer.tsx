@@ -6,7 +6,23 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
           <div>
-            <p className="font-serif text-xl font-semibold text-white mb-2">Tierra Viva</p>
+            <div className="flex items-center gap-2.5 mb-3">
+              <svg width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="17" cy="17" r="17" fill="#f5e6d3" opacity="0.15" />
+                <circle cx="17" cy="10" r="4.5" fill="#f5e6d3" />
+                <circle cx="13.5" cy="7" r="1.3" fill="#6b7c5c" />
+                <circle cx="17" cy="5.5" r="1.3" fill="#6b7c5c" />
+                <circle cx="20.5" cy="7" r="1.3" fill="#6b7c5c" />
+                <ellipse cx="17" cy="23" rx="6.5" ry="8" fill="#f5e6d3" />
+                <line x1="17" y1="20" x2="17" y2="26" stroke="#c4856a" strokeWidth="1" strokeLinecap="round" />
+                <line x1="17" y1="22" x2="14.5" y2="20" stroke="#c4856a" strokeWidth="1" strokeLinecap="round" />
+                <line x1="17" y1="22" x2="19.5" y2="20" stroke="#c4856a" strokeWidth="1" strokeLinecap="round" />
+              </svg>
+              <div className="flex flex-col leading-none">
+                <span className="text-[8px] font-semibold tracking-[0.28em] text-tierra-300 uppercase">Tierra</span>
+                <span className="font-serif text-base font-bold text-white leading-none -mt-px">Viva</span>
+              </div>
+            </div>
             <p className="text-sm text-tierra-300 leading-relaxed">
               Cerámica artesanal hecha a mano con amor por la arcilla y la naturaleza.
             </p>
