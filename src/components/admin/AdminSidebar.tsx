@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, Package, Tag, LogOut } from 'lucide-react';
+import { LayoutDashboard, Package, Tag, LogOut, ExternalLink } from 'lucide-react';
 import { createSupabaseBrowser } from '@/lib/supabase/browser';
 
 const navItems = [
@@ -79,8 +79,16 @@ export default function AdminSidebar() {
         })}
       </nav>
 
-      {/* Sign out */}
-      <div className="px-3 py-4 border-t border-tierra-600">
+      {/* Bottom actions */}
+      <div className="px-3 py-4 border-t border-tierra-600 space-y-1">
+        <Link
+          href="/"
+          target="_blank"
+          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-tierra-300 hover:bg-tierra-600/50 hover:text-crema transition-colors duration-150 w-full"
+        >
+          <ExternalLink size={18} />
+          Ver tienda
+        </Link>
         <button
           onClick={handleSignOut}
           className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-tierra-300 hover:bg-tierra-600/50 hover:text-crema transition-colors duration-150 w-full"
