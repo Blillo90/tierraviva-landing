@@ -10,14 +10,25 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-async function getProduct(id: string) {
-  const { data } = await supabase
+async function getProduct(idOrSlug: string) {
+  // Try by slug first, then by id
+  const { data: bySlug } = await supabase
     .from('products')
     .select('*')
-    .eq('id', id)
+    .eq('slug', idOrSlug)
     .eq('active', true)
-    .single();
-  return data;
+    .maybeSingle();
+
+  if (bySlug) return bySlug;
+
+  const { data: byId } = await supabase
+    .from('products')
+    .select('*')
+    .eq('id', idOrSlug)
+    .eq('active', true)
+    .maybeSingle();
+
+  return byId;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

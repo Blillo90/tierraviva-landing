@@ -10,6 +10,15 @@ export interface Product {
   active: boolean;
   created_at: string;
   slug?: string;
+  discount?: number;
+  featured?: boolean;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  slug: string;
+  created_at: string;
 }
 
 export interface CartItem {

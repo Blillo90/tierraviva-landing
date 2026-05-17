@@ -53,11 +53,15 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
         )}
 
-        {product.stock <= 2 && product.stock > 0 && (
+        {(product.discount ?? 0) > 0 ? (
+          <span className="absolute top-3 right-3 bg-arcilla text-white text-xs px-2.5 py-1 rounded-full font-semibold">
+            -{product.discount}%
+          </span>
+        ) : product.stock <= 2 && product.stock > 0 ? (
           <span className="absolute top-3 right-3 bg-arcilla text-white text-xs px-2.5 py-1 rounded-full font-medium">
             Último en stock
           </span>
-        )}
+        ) : null}
 
         <button
           onClick={handleAddToCart}
@@ -70,7 +74,16 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       <div className="p-4 flex flex-col gap-1">
         <h3 className="font-serif text-tierra-700 font-medium leading-snug">{product.name}</h3>
-        <p className="text-tierra-500 font-semibold">{product.price.toFixed(2)} €</p>
+        {(product.discount ?? 0) > 0 ? (
+          <div className="flex items-baseline gap-2">
+            <p className="text-tierra-500 font-semibold">
+              {(product.price * (1 - (product.discount ?? 0) / 100)).toFixed(2)} €
+            </p>
+            <p className="text-tierra-300 text-xs line-through">{product.price.toFixed(2)} €</p>
+          </div>
+        ) : (
+          <p className="text-tierra-500 font-semibold">{product.price.toFixed(2)} €</p>
+        )}
       </div>
     </Link>
   );

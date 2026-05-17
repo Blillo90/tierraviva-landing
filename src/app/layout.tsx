@@ -4,6 +4,7 @@ import './globals.css';
 import { CartProvider } from '@/context/CartContext';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import PublicShell from './PublicShell';
 
 const playfair = Playfair_Display({
   variable: '--font-serif',
@@ -58,9 +59,9 @@ export default function RootLayout({
     <html lang="es" className={`${playfair.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col bg-crema text-foreground antialiased">
         <CartProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <PublicShell navbar={<Navbar />} footer={<Footer />}>
+            {children}
+          </PublicShell>
         </CartProvider>
       </body>
     </html>
