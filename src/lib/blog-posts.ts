@@ -40,6 +40,8 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>Una vez modelada, la pieza necesita secarse lentamente, a temperatura ambiente, durante días o incluso semanas según su tamaño y grosor. Este proceso no puede acelerarse: la arcilla húmeda que seca demasiado rápido se agrieta. Cuando está completamente seca, entra en el horno para la primera cocción —el bizcocho— a unos 900ºC, que endurece la arcilla y la hace permanente.</p>
 <p>Después del bizcocho, aplicamos los esmaltes. En nuestro taller preparamos muchos de ellos con materias primas minerales: óxidos metálicos, feldespatos, cuarzo, caolín. Cada esmalte tiene su propio comportamiento en el horno y puede dar sorpresas: pequeñas variaciones de temperatura producen tonos distintos, lo que hace que cada pieza sea verdaderamente única. La segunda cocción, a entre 1000 y 1280ºC según el tipo de arcilla y esmalte, vitrifica la superficie y fija definitivamente el color.</p>
 
+<img src="/images/500251151_18047853023389069_3802307520166181032_n.jpeg" alt="Figuras de cerámica artesanal Tierra Viva" />
+
 <h2>¿Por qué cada pieza de cerámica artesanal es única?</h2>
 <p>La singularidad de la cerámica artesanal no es un eslogan de marketing: es una consecuencia directa de su proceso. Las manos del artesano no son perfectamente simétricas ni constantes. La arcilla tiene su propio comportamiento y puede sorprender durante el secado. Los esmaltes reaccionan de forma ligeramente distinta según la atmósfera del horno ese día, la posición de la pieza, la carga del horno.</p>
 <p>Esto significa que cuando tienes una taza, una figura o un cuenco de cerámica artesanal en las manos, estás sosteniendo algo que no existe en ningún otro lugar del mundo. No hay un segundo ejemplar idéntico. Esa imperfección —esa humanidad— es precisamente lo que convierte cada pieza en algo valioso.</p>
@@ -75,6 +77,8 @@ export const BLOG_POSTS: BlogPost[] = [
   <li><strong>Estilo wabi-sabi:</strong> la filosofía japonesa que celebra la imperfección y la impermanencia encuentra en la cerámica artesanal su expresión perfecta. Piezas con texturas naturales, grietas controladas y acabados irregulares son el corazón de este estilo.</li>
   <li><strong>Boho o bohemio:</strong> la cerámica artesanal, especialmente las figuras tribales o con motivos geométricos, es un elemento esencial del estilo boho. Combinada con textiles, plantas y madera, crea ambientes cálidos y con personalidad.</li>
 </ul>
+
+<img src="/images/499886546_18047853032389069_5588054085448266523_n.jpeg" alt="Figura de cerámica artesanal para decoración del hogar" />
 
 <h2>Dónde colocar piezas de cerámica en el hogar</h2>
 <p>La cerámica artesanal funciona en casi cualquier rincón del hogar, pero hay espacios donde brilla especialmente:</p>
@@ -114,6 +118,8 @@ export const BLOG_POSTS: BlogPost[] = [
     content: `
 <h2>Por qué la cerámica artesanal merece cuidados especiales</h2>
 <p>Una pieza de cerámica artesanal no es solo un objeto: es el resultado de horas de trabajo manual, de materiales naturales cuidadosamente seleccionados, de cocciones controladas y de decisiones estéticas tomadas pieza a pieza. Cuidarla bien no es complicado, pero sí requiere unos conocimientos básicos sobre su naturaleza y comportamiento. Con los cuidados adecuados, una pieza de cerámica artesanal puede durar generaciones.</p>
+
+<img src="/images/500251151_18047853023389069_3802307520166181032_n.jpeg" alt="Piezas de cerámica artesanal que requieren cuidados especiales" />
 
 <h2>Limpieza: lo fundamental</h2>
 <h3>Lavado a mano: siempre la mejor opción</h3>
@@ -170,6 +176,8 @@ export const BLOG_POSTS: BlogPost[] = [
 <h3>Regalos de empresa y detalles corporativos</h3>
 <p>Las piezas de cerámica artesanal son también regalos de empresa excelentes. Una figura o cuenco artesanal transmite valores de calidad, autenticidad y atención al detalle que ningún objeto corporativo estándar puede comunicar. Para pedidos especiales, consúltanos directamente.</p>
 
+<img src="/images/499886546_18047853032389069_5588054085448266523_n.jpeg" alt="Figura de cerámica artesanal como regalo único" />
+
 <h2>Cómo elegir la pieza perfecta</h2>
 <p>Elegir un regalo de cerámica artesanal depende de quién es la persona y qué espacio ocupa en su vida:</p>
 <ul>
@@ -213,6 +221,8 @@ export const BLOG_POSTS: BlogPost[] = [
 <h2>Precolombino: la cerámica como registro cultural</h2>
 <p>Las culturas precolombinas de América desarrollaron tradiciones cerámicas extraordinarias. Los Mochica de la costa norte del Perú crearon huacos retrato —figuras cerámicas con retratos tan realistas que los arqueólogos las usan para estudiar la anatomía y las enfermedades de esa civilización. Las figuras de cerámica olmeca, azteca, maya o inca no eran solo objetos decorativos: eran registros culturales, objetos religiosos, monedas de intercambio y símbolos de poder.</p>
 <p>Esta tradición de las figuras femeninas como símbolo de fertilidad y protección es universal en las culturas precolombinas, del mismo modo que lo era en el Mediterráneo y Oriente Medio. La figura materna en arcilla parece ser una necesidad humana primordial que trasciende culturas y continentes.</p>
+
+<img src="/images/500251151_18047853023389069_3802307520166181032_n.jpeg" alt="Figuras tribales de cerámica artesanal con simbolismo ancestral" />
 
 <h2>La cerámica tribal: identidad y pertenencia</h2>
 <p>En muchas culturas africanas, oceánicas y asiáticas, las figuras de cerámica y arcilla siguen siendo hoy objetos rituales vivos, no piezas de museo. Representan ancestros, espíritus de la naturaleza, guardianes del hogar o del territorio. Los motivos geométricos y las decoraciones en colores específicos —ocre, azul cobalto, rojo y negro— no son solo estética: son lenguajes codificados con significados precisos dentro de cada cultura.</p>

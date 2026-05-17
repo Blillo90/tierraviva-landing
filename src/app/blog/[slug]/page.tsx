@@ -100,7 +100,7 @@ export default async function BlogPostPage({ params }: Props) {
         )}
 
         <div
-          className="prose prose-tierra max-w-none
+          className="article-content prose max-w-none
             prose-headings:font-serif prose-headings:text-tierra-700
             prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
             prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
