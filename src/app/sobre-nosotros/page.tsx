@@ -1,13 +1,30 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import JsonLd from '@/components/seo/JsonLd';
+import { organizationSchema } from '@/lib/schemas';
 
 export const metadata: Metadata = {
-  title: 'Sobre nosotros — Tierra Viva Cerámica',
-  description: 'Conoce la historia detrás de Tierra Viva Cerámica, nuestro proceso artesanal y los valores que guían cada pieza.',
+  title: 'Sobre nosotros',
+  description:
+    'Conoce la historia detrás de Tierra Viva Cerámica, nuestro proceso artesanal y los valores que guían cada pieza hecha a mano en arcilla natural.',
+  keywords: [
+    'sobre Tierra Viva Cerámica',
+    'taller cerámica artesanal',
+    'historia cerámica',
+    'proceso artesanal',
+    'cerámica española',
+    'artesanos cerámica',
+    'arcilla natural',
+  ],
+  alternates: {
+    canonical: '/sobre-nosotros',
+  },
 };
 
 export default function SobreNosotrosPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+      <JsonLd schemas={[organizationSchema()]} />
       <div className="mb-12">
         <p className="text-musgo text-sm font-medium tracking-widest uppercase mb-3">Nuestra historia</p>
         <h1 className="font-serif text-4xl sm:text-5xl text-tierra-700 mb-6 leading-tight">
@@ -18,12 +35,15 @@ export default function SobreNosotrosPage() {
         </p>
       </div>
 
-      <div
-        className="w-full h-72 sm:h-96 rounded-2xl bg-cover bg-center mb-12 shadow-md"
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1200&q=80')",
-        }}
-      />
+      <div className="relative w-full h-72 sm:h-96 rounded-2xl overflow-hidden mb-12 shadow-md">
+        <Image
+          src="/images/500251151_18047853023389069_3802307520166181032_n.jpeg"
+          alt="Figuras de cerámica artesanal — Guerreras del Barro por Tierra Viva Cerámica"
+          fill
+          className="object-cover object-center"
+          sizes="(max-width: 896px) 100vw, 896px"
+        />
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 mb-12">
         <div>

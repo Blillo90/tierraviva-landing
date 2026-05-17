@@ -5,6 +5,8 @@ import { CartProvider } from '@/context/CartContext';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import PublicShell from './PublicShell';
+import JsonLd from '@/components/seo/JsonLd';
+import { organizationSchema, webSiteSchema, localBusinessSchema } from '@/lib/schemas';
 
 const playfair = Playfair_Display({
   variable: '--font-serif',
@@ -18,13 +20,29 @@ const inter = Inter({
   display: 'swap',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tierraviva.vercel.app';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tierraviva-landing.vercel.app';
 
 export const metadata: Metadata = {
-  title: 'Tierra Viva Cerámica — Cerámica artesanal hecha a mano',
+  title: {
+    template: '%s | Tierra Viva Cerámica',
+    default: 'Tierra Viva Cerámica — Cerámica artesanal hecha a mano en España',
+  },
   description:
-    'Cerámica artesanal única hecha a mano. Descubre tazas, cuencos y piezas de arcilla natural que llenan tu hogar de calidez y autenticidad.',
+    'Cerámica artesanal única hecha a mano en España. Figuras de arcilla, piezas únicas y encargos personalizados que llenan tu hogar de calidez y autenticidad.',
+  keywords: [
+    'cerámica artesanal',
+    'cerámica hecha a mano',
+    'figuras de cerámica',
+    'decoración artesanal',
+    'cerámica española',
+    'piezas únicas',
+    'taller cerámica',
+  ],
   metadataBase: new URL(siteUrl),
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: 'Tierra Viva Cerámica',
     description: 'Cerámica artesanal hecha a mano, pensada para vivir.',
@@ -33,10 +51,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1200&q=80',
-        width: 1200,
-        height: 630,
-        alt: 'Tierra Viva Cerámica',
+        url: `${siteUrl}/images/500251151_18047853023389069_3802307520166181032_n.jpeg`,
+        width: 1080,
+        height: 1080,
+        alt: 'Guerreras del Barro — Cerámica artesanal Tierra Viva',
       },
     ],
   },
@@ -57,6 +75,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${playfair.variable} ${inter.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <JsonLd schemas={[organizationSchema(), webSiteSchema(), localBusinessSchema()]} />
+      </head>
       <body className="min-h-screen flex flex-col bg-crema text-foreground antialiased">
         <CartProvider>
           <PublicShell navbar={<Navbar />} footer={<Footer />}>

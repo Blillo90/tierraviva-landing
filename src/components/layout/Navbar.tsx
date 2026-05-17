@@ -37,6 +37,9 @@ export default function Navbar() {
             <Link href="/tienda" className="text-sm text-tierra-600 hover:text-tierra-700 transition-colors">
               Tienda
             </Link>
+            <Link href="/blog" className="text-sm text-tierra-600 hover:text-tierra-700 transition-colors">
+              Blog
+            </Link>
             <Link href="/sobre-nosotros" className="text-sm text-tierra-600 hover:text-tierra-700 transition-colors">
               Sobre nosotros
             </Link>

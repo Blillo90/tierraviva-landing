@@ -32,6 +32,7 @@ export default function Footer() {
             <p className="text-sm font-semibold text-tierra-200 uppercase tracking-wider mb-3">Navegación</p>
             <ul className="space-y-2">
               <li><Link href="/tienda" className="text-sm text-tierra-300 hover:text-white transition-colors">Tienda</Link></li>
+              <li><Link href="/blog" className="text-sm text-tierra-300 hover:text-white transition-colors">Blog</Link></li>
               <li><Link href="/sobre-nosotros" className="text-sm text-tierra-300 hover:text-white transition-colors">Sobre nosotros</Link></li>
             </ul>
           </div>
